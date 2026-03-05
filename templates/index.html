@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slot Booking</title>
+</head>
+
+<body>
+
+<h2>Available Slots</h2>
+
+<table border="1">
+<tr>
+<th>Slot Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for slot in slots %}
+<tr>
+<td>{{ slot[1] }}</td>
+<td>{{ slot[2] }}</td>
+<td>
+{% if slot[2] == 'Available' %}
+<a href="/book/{{ slot[0] }}">
+<button>Book</button>
+</a>
+{% else %}
+Booked
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
